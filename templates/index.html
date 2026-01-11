@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TOP CHILL & SOCIAL SERVERS</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #020617, #000);
+  color:white;
+}
+header {
+  text-align:center;
+  padding:40px 20px;
+}
+h1 {
+  font-size:36px;
+  color:#fff;
+  text-shadow: 0 0 20px #7c3aed;
+}
+.servers {
+  display:grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.card {
+  background: rgba(255,255,255,0.08);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow: 0 0 40px rgba(124,58,237,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 60px rgba(124,58,237,0.7);
+}
+.banner {
+  height:120px;
+  background-size:cover;
+  background-position:center;
+}
+.content {
+  padding:15px;
+}
+.info {
+  display:flex;
+  align-items:center;
+  margin-top:-35px;
+}
+.icon {
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  border:3px solid #020617;
+}
+.name {
+  margin-left:15px;
+  font-weight:bold;
+  font-size:18px;
+}
+.join {
+  margin-top:10px;
+  display:block;
+  text-align:center;
+  padding:10px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🔥 TOP CHILL & SOCIAL SERVERS 🔥</h1>
+<a href="/login" style="color:#7c3aed; font-weight:bold;">Admin Login</a>
+</header>
+
+<div class="servers">
+{% for s in servers %}
+<div class="card">
+  <div class="banner" style="background-image:url('{{s.banner or 'https://i.imgur.com/zYxDCQT.png'}}')"></div>
+  <div class="content">
+    <div class="info">
+      <img class="icon" src="{{s.icon or 'https://i.imgur.com/6VBx3io.png'}}">
+      <div class="name">{{s.name}}</div>
+    </div>
+    <a class="join" href="{{s.invite}}" target="_blank">JOIN</a>
+  </div>
+</div>
+{% endfor %}
+</div>
+</body>
+</html>
